@@ -38,7 +38,7 @@ function Logo3D(hero,box,forms){
   const U={};for(const n of['res','ctr','ms','k','sz','t','m','sc','lv','mp','sw','wide','yaw','bl'])U[n]=gl.getUniformLocation(P,n);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
   let N=0,born=0;const small=innerWidth<760||(navigator.hardwareConcurrency||8)<4;const max=/[?&]max/.test(location.search);let use=small&&!max?34000:60000;
-  const ready=new Promise((ok,no)=>{const x=document.createElement('script');x.src='assets/particles.js?v=3';x.onload=()=>{const u=atob(window.PARTICLES),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);window.PARTICLES=null;ok(a.buffer)};x.onerror=no;document.head.append(x)}).then(b=>{
+  const ready=new Promise((ok,no)=>{const x=document.createElement('script');x.src='assets/particles.js?v=4';x.onload=()=>{const u=atob(window.PARTICLES),a=new Uint8Array(u.length);for(let i=0;i<u.length;i++)a[i]=u.charCodeAt(i);window.PARTICLES=null;ok(a.buffer)};x.onerror=no;document.head.append(x)}).then(b=>{
     N=b.byteLength/24;gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,b,gl.STATIC_DRAW);
     const at=(n,z,ty,o)=>{const l=gl.getAttribLocation(P,n);if(l<0)return;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,ty,true,24,o)};
     at('a',3,gl.SHORT,0);at('s',1,gl.UNSIGNED_SHORT,6);at('b',3,gl.SHORT,8);at('q',1,gl.UNSIGNED_SHORT,14);at('ca',4,gl.UNSIGNED_BYTE,16);at('cb',4,gl.UNSIGNED_BYTE,20);born=performance.now()}).catch(()=>{cv.remove();box.classList.add('flat')});
