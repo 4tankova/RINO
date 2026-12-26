@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/sofia-sans-extra-condensed-uk.woff2">
-<script src="games.js?v=3"></script>
+<script src="games.js?v=4"></script>
 <style>
 @font-face{font-family:"Sofia XC";src:url(assets/fonts/sofia-sans-extra-condensed-uk.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Sofia XC";src:url(assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
@@ -100,6 +100,18 @@ body:not(.st0) .gate{opacity:0;visibility:hidden;pointer-events:none}
  .pick{width:calc(100% - 24px)}
 }
 @media(max-height:760px) and (min-width:761px){.hero h1{font-size:min(10.4vw,17vh)}.plate{min-height:96px}.pick{margin-top:24px}}
+/* висота росте за вмістом: нічого не обрізається на жодному екрані */
+.hero{height:auto;min-height:max(560px,100vh);min-height:max(560px,100svh)}
+#rhino{flex:1 0 auto;height:0;min-height:max(200px,34vh);min-height:max(200px,34svh)}
+@media(max-width:760px){
+ .hero h1{font-size:min(21vw,9.4vh);font-size:min(21vw,9.4svh);}
+ #rhino{min-height:max(190px,27vh);min-height:max(190px,27svh);margin-top:0}
+ .pick{margin:58px 0 20px}
+}
+@media(max-width:760px){.part{height:104px;top:-54px}.bar p,.snd{white-space:nowrap}.bar{gap:8px}}
+@media(max-width:350px){.snd{padding:0 10px;gap:8px;font-size:14px}}
+@media(min-width:761px) and (max-width:1080px){.part{height:92%;max-width:26%;right:30%;bottom:6px;opacity:.95}.part.fly{height:70%;bottom:30%}.plate{padding:14px 18px 16px}.plate small{max-width:8em}}
+@media(max-height:520px) and (orientation:landscape){.hero h1{font-size:min(9vw,20vh);white-space:nowrap}#rhino{min-height:200px}}
 </style>
 <section class="hero" id="top" aria-label="Ігри 4 ОВМБр">
   <div class="sky"></div><canvas id="smoke" aria-hidden="true"></canvas>
@@ -184,7 +196,7 @@ footer{padding:26px var(--g) 40px;display:flex;flex-wrap:wrap;gap:8px 40px;justi
 </section>
 <footer><span>Слава Україні!</span><span>4 ОВМБр, 2026</span></footer>
 
-<script src="assets/logo3d.js?v=3"></script>
-<script src="assets/page.js?v=3"></script>
+<script src="assets/logo3d.js?v=4"></script>
+<script src="assets/page.js?v=4"></script>
 </body>
 </html>
